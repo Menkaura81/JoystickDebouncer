@@ -147,11 +147,13 @@ public partial class Form1 : Form
     /// Computes the debounced output state and forwards it to the virtual controller.
     ///
     /// Algorithm (per monitored button):
-    ///   • Physical pressed  + window not active → accept press, open debounce window.
-    ///   • Physical pressed  + window active     → hold pressed (suppresses bounce re-press).
-    ///   • Physical released + window not active → release.
-    ///   • Physical released + window active     → hold pressed (suppresses bounce release).
+    ///   • Rising edge  + window not active → accept press, open cooldown window.
+    ///   • Rising edge  + window active     → ignore (suppresses bounce re-press).
+    ///   • Falling edge (any)               → accept release, open cooldown window.
+    ///   • No edge                          → keep current output unchanged.
     ///
+    /// Release is always forwarded immediately so the button is never held pressed
+    /// beyond the point where the physical button is actually released.
     /// Non-monitored buttons and all axes are forwarded unchanged.
     /// </summary>
     private void ProcessDebounce(DeviceState state)
@@ -173,19 +175,19 @@ public partial class Form1 : Form
             {
                 bool inWindow = now < _windowEnd[i];
 
-                if (physical[i] && !inWindow)
+                if (physical[i] && !_outputButtons[i] && !inWindow)
                 {
-                    // First press (or press after window expired): accept and open new window.
+                    // Rising edge outside cooldown: accept and open new window.
                     _outputButtons[i] = true;
                     _windowEnd[i]     = now + _debounceMs;
                 }
-                else if (!physical[i] && !inWindow)
+                else if (!physical[i] && _outputButtons[i])
                 {
-                    // Release after window expired: let it through.
+                    // Falling edge: always accept release, open window to suppress release bounce.
                     _outputButtons[i] = false;
+                    _windowEnd[i]     = now + _debounceMs;
                 }
-                // else: inside window → keep current output state (true),
-                //       suppressing both bounce re-presses and bounce releases.
+                // else: re-press within cooldown → ignored.
             }
             else
             {
