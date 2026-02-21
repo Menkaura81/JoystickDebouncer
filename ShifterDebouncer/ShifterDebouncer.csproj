@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.DirectInput"    Version="3.8.2" />
+    <PackageReference Include="Vortice.XInput"         Version="3.8.2" />
+    <PackageReference Include="Nefarius.ViGEm.Client"  Version="1.21.256" />
+  </ItemGroup>
+
+</Project>

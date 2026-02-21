@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.nuget.org)",
+      "WebFetch(domain:github.com)",
+      "Bash(cd \"C:\\\\Users\\\\berto\\\\source\\\\repos\\\\ShifterDebouncer\" && dotnet build ShifterDebouncer/ShifterDebouncer.csproj 2>&1)",
+      "Bash(tail:*)",
+      "Bash(powershell:*)",
+      "Bash(head:*)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebSearch",
+      "WebFetch(domain:deepwiki.com)",
+      "Bash(cd:*)"
+    ]
+  }
+}
