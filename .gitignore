@@ -13,3 +13,7 @@ packages/
 
 # Rider
 .idea/
+
+# Claude Code
+.claude/
+CLAUDE.md
